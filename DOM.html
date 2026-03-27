@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dynamic List</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+    input, select {
+      padding: 8px;
+      font-size: 16px;
+      margin: 5px;
+    }
+    button {
+      padding: 8px 12px;
+      font-size: 16px;
+    }
+    ul {
+      list-style-type: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="title">My List</h1>
+
+
+  <input type="text" id="titleInput" placeholder="Change title">
+  <button onclick="changeTitle()">Update Title</button>
+
+  <br><br>
+
+
+  <input type="text" id="itemInput" placeholder="Enter an item">
+
+  
+  <select id="colorSelect">
+    <option value="black">Black</option>
+    <option value="red">Red</option>
+    <option value="blue">Blue</option>
+    <option value="green">Green</option>
+  </select>
+
+  <button onclick="addItem()">Add</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    function changeTitle() {
+      const title = document.getElementById("title");
+      const input = document.getElementById("titleInput").value.trim();
+
+      if (input === "") {
+        alert("Enter a title!");
+        return;
+      }
+
+      title.textContent = input;
+    }
+
+    function addItem() {
+      const input = document.getElementById("itemInput");
+      const color = document.getElementById("colorSelect").value;
+      const text = input.value.trim();
+
+      if (text === "") {
+        alert("Please enter something!");
+        return;
+      }
+
+      const li = document.createElement("li");
+      li.textContent = text;
+      li.style.color = color; 
+
+      document.getElementById("list").appendChild(li);
+
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
